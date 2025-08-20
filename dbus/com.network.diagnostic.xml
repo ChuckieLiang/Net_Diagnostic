@@ -1,0 +1,48 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+    "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<node name="/com/network/diagnostic">
+    <interface name="com.network.diagnostic">
+        <!-- 获取活跃网卡列表 -->
+        <method name="GetActiveNics">
+            <arg type="as" name="nics" direction="out"/>
+        </method>
+        
+        <!-- 指定网卡ping目标主机 -->
+        <method name="Ping">
+            <arg type="s" name="nic" direction="in"/>
+            <arg type="s" name="host" direction="in"/>
+            <arg type="i" name="count" direction="in"/>
+            <arg type="i" name="avg_rtt" direction="out"/>
+        </method>
+        
+        <!-- 获取WiFi信号强度 -->
+        <method name="GetWiFiSignal">
+            <arg type="s" name="nic" direction="in"/>
+            <arg type="i" name="rssi" direction="out"/>
+        </method>
+        
+        <!-- 获取TCP丢包率 -->
+        <method name="GetTCPLossRate">
+            <arg type="s" name="local_ip" direction="in"/>
+            <arg type="i" name="local_port" direction="in"/>
+            <arg type="d" name="loss_rate" direction="out"/>
+        </method>
+        
+        <!-- 获取网络质量评分 -->
+        <method name="GetNetworkScore">
+            <arg type="i" name="score" direction="out"/>
+        </method>
+        
+        <!-- 网卡状态变化信号 -->
+        <signal name="NICStatusChanged">
+            <arg type="s" name="nic"/>
+            <arg type="s" name="status"/>
+        </signal>
+        
+        <!-- Ping结果信号 -->
+        <signal name="PingResult">
+            <arg type="s" name="host"/>
+            <arg type="i" name="rtt"/>
+        </signal>
+    </interface>
+</node>
